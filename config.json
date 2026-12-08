@@ -6,7 +6,7 @@ Config
     {
       "name": "morning-weather",
       "enabled": true,
-      "channel_id": 123456789012345678,
+      "channel_id": 1480550115411361957,
       "schedule": {
         "type": "cron",
         "expression": "0 7 * * *"
@@ -21,7 +21,7 @@ Config
     {
       "name": "news-digest",
       "enabled": true,
-      "channel_id": 123456789012345678,
+      "channel_id": 1480550115411361957,
       "schedule": {
         "type": "cron",
         "expression": "0 8,18 * * *"
@@ -36,7 +36,7 @@ Config
     {
       "name": "btc-price",
       "enabled": false,
-      "channel_id": 123456789012345678,
+      "channel_id": 1480550115411361957,
       "schedule": {
         "type": "interval",
         "hours": 6
@@ -57,7 +57,7 @@ Config
     {
       "name": "water-reminder",
       "enabled": false,
-      "channel_id": 123456789012345678,
+      "channel_id": 1480550115411361957,
       "schedule": {
         "type": "interval",
         "hours": 1
