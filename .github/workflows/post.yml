@@ -1,0 +1,35 @@
+name: Discord Auto Post
+
+on:
+  schedule:
+    # 15分ごとに起動(UTC基準)。ちょうど0分は混みやすいので少しずらしてあります
+    - cron: "3,18,33,48 * * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "今すぐ投稿するジョブ名(空なら、時間になったジョブだけ投稿)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - run: python run_once.py
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          FORCE_JOB: ${{ github.event.inputs.job }}
+          # json_api で ${ENV名} を使うAPIキーがあれば、Secretsに入れてここに追加:
