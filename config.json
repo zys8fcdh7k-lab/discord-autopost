@@ -1,0 +1,74 @@
+
+Config
+ · JSON
+{
+  "timezone": "Asia/Tokyo",
+  "jobs": [
+    {
+      "name": "morning-weather",
+      "enabled": true,
+      "channel_id": 123456789012345678,
+      "schedule": {
+        "type": "cron",
+        "expression": "0 7 * * *"
+      },
+      "source": {
+        "type": "weather",
+        "name": "東京",
+        "latitude": 35.68,
+        "longitude": 139.76
+      }
+    },
+    {
+      "name": "news-digest",
+      "enabled": true,
+      "channel_id": 123456789012345678,
+      "schedule": {
+        "type": "cron",
+        "expression": "0 8,18 * * *"
+      },
+      "source": {
+        "type": "rss",
+        "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+        "count": 5
+      },
+      "template": "📰 **{feed_title}**(最新5件)\n{items}"
+    },
+    {
+      "name": "btc-price",
+      "enabled": false,
+      "channel_id": 123456789012345678,
+      "schedule": {
+        "type": "interval",
+        "hours": 6
+      },
+      "source": {
+        "type": "json_api",
+        "url": "https://api.coingecko.com/api/v3/simple/price",
+        "params": {
+          "ids": "bitcoin",
+          "vs_currencies": "jpy"
+        },
+        "fields": {
+          "price": "bitcoin.jpy"
+        }
+      },
+      "template": "₿ ビットコイン: **{price:,}円**"
+    },
+    {
+      "name": "water-reminder",
+      "enabled": false,
+      "channel_id": 123456789012345678,
+      "schedule": {
+        "type": "interval",
+        "hours": 1
+      },
+      "source": {
+        "type": "static",
+        "mode": "sequential",
+        "messages": [
+          "💧 水分補給の時間です",
+          "🧘 少しストレッチしましょう"
+        ]
+      }
+    }
